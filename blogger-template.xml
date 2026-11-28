@@ -28,19 +28,20 @@
   <!-- Security note: configure CSP, HSTS, Referrer-Policy and Permissions-Policy at a layer that can set response headers. A meta CSP is intentionally not added here because Blogger's inline scripts/styles and platform resources require a tested policy. -->
   <link href='https://fonts.googleapis.com' rel='preconnect'/>
   <link crossorigin='' href='https://fonts.gstatic.com' rel='preconnect'/>
-  <link href='https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=IBM+Plex+Sans:wght@400;500;600;700&amp;family=Inter:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;500&amp;family=Source+Serif+4:ital,wght@0,400;0,600;1,400&amp;display=swap' rel='stylesheet'/>
+  <link href='https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&amp;family=Inter:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;500&amp;family=Lora:ital,wght@0,400;0,600;1,400&amp;family=Nunito:wght@400;600;700;800&amp;display=swap' rel='stylesheet'/>
 
   <!-- Runs before first paint: loads saved display settings and applies them. -->
   <script>//<![CDATA[
   (function(){
-    var DEFAULTS={theme:'dark',accent:'lime',custom:'#b6f06a',bg:'aurora',motion:'off',font:'inter',measure:'standard',size:100,focus:false};
-    var DEFAULTS={theme:'dark',accent:'lime',custom:'#b6f06a',bg:'aurora',motion:'off',font:'inter',measure:'standard',size:100,focus:false};
+    var DEFAULTS={theme:'dark',accent:'purple',custom:'#9d88ff',bg:'solid',motion:'off',font:'inter',measure:'standard',size:100,focus:false};
+    var DEFAULTS={theme:'dark',accent:'purple',custom:'#9d88ff',bg:'solid',motion:'off',font:'inter',measure:'standard',size:100,focus:false};
     var PRESETS={
-      lime:{dark:'#b6f06a',light:'#3f7d12'},
-      teal:{dark:'#5eecd0',light:'#0b7a68'},
-      amber:{dark:'#f7c75a',light:'#8f5c00'},
-      violet:{dark:'#b9a2ff',light:'#5b3fc4'},
-      coral:{dark:'#ff9a80',light:'#b8432a'}
+      purple:{dark:'#9d88ff',light:'#5b3fc4'},
+      pink:{dark:'#ff7eb6',light:'#b8336a'},
+      teal:{dark:'#5eead4',light:'#0b7a68'},
+      amber:{dark:'#f5c26b',light:'#8f5c00'},
+      green:{dark:'#7ee787',light:'#1f7a3a'},
+      coral:{dark:'#ff6b6b',light:'#b8432a'}
     };
     function ink(hex){
       var n=parseInt(hex.slice(1),16), r=(n>>16)&255, g=(n>>8)&255, b=n&255;
@@ -54,11 +55,11 @@
         for(k in s){ if(Object.prototype.hasOwnProperty.call(DEFAULTS,k)){ o[k]=s[k]; } }
       }
       o.theme=pick(o.theme,['dark','light','oled','paper'],'dark');
-      o.accent=pick(o.accent,['lime','teal','amber','violet','coral','custom'],'lime');
-      if(typeof o.custom!=='string' || !/^#[0-9a-f]{6}$/i.test(o.custom)) o.custom='#b6f06a';
-      o.bg=pick(o.bg,['grid','dots','diagonal','noise','aurora','solid'],'grid');
+      o.accent=pick(o.accent,['purple','pink','teal','amber','green','coral','custom'],'purple');
+      if(typeof o.custom!=='string' || !/^#[0-9a-f]{6}$/i.test(o.custom)) o.custom='#9d88ff';
+      o.bg=pick(o.bg,['grid','dots','diagonal','noise','aurora','solid'],'solid');
       o.motion=pick(o.motion,['off','subtle','full'],'off');
-      o.font=pick(o.font,['inter','plex','serif','system'],'inter');
+      o.font=pick(o.font,['inter','atkinson','jetbrains','lora','nunito','system'],'inter');
       o.measure=pick(o.measure,['narrow','standard','wide'],'standard');
       o.size=Math.max(85,Math.min(130,parseInt(o.size,10)||100));
       o.focus=!!o.focus;
@@ -112,9 +113,9 @@
   --font:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;
   --body-font:var(--font);
   --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
-  --radius:16px;--max:1280px;--reading:740px;--post-lh:1.9;
-  --radius:16px;--max:1280px;--reading:740px;--post-lh:1.9;
-  --accent:#b6f06a;--accent-ink:#0a1409;
+  --radius:18px;--max:1280px;--reading:740px;--post-lh:1.9;
+  --radius:18px;--max:1280px;--reading:740px;--post-lh:1.9;
+  --accent:#9d88ff;--accent-ink:#0b0d10;
   --grid:color-mix(in srgb,var(--accent) 5%,transparent);
   --grid-strong:color-mix(in srgb,var(--accent) 16%,transparent);
   --shadow-sm:0 1px 2px rgba(0,0,0,.08);
@@ -122,31 +123,38 @@
   color-scheme:dark;
 }
 :root,:root[data-theme="dark"]{
-  --bg:#0a0f0e;--surface:#111a18;--surface-2:#162220;
-  --border:#22302c;--border-strong:#2f4541;
-  --text:#e9efe9;--muted:#8c9d96;--link:#7fd6bf;
+  --bg:#0c0e11;--surface:#15181d;--surface-2:#191d23;
+  --border:#262b33;--border-strong:#353b46;
+  --text:#f2f1ed;--muted:#989ea8;--link:#b7a9ff;
 }
 :root[data-theme="light"]{
-  --bg:#f6f7f3;--surface:#ffffff;--surface-2:#eef1ea;
-  --border:#dde3da;--border-strong:#c7d0c4;
-  --text:#101815;--muted:#5d6b65;--link:#0c6b5a;
+  --bg:#f5f6f8;--surface:#ffffff;--surface-2:#f7f8fa;
+  --border:#d9dde4;--border-strong:#c4cbd5;
+  --text:#171a1f;--muted:#66707d;--link:#5b44d6;
   --shadow-lg:0 18px 40px rgba(16,24,21,.14);
   color-scheme:light;
 }
 :root[data-theme="oled"]{
-  --bg:#000000;--surface:#0a0a0a;--surface-2:#131313;
-  --border:#1f1f1f;--border-strong:#2e2e2e;
-  --text:#f2f2f2;--muted:#8a8a8a;--link:#8fe3cc;
+  --bg:#000000;--surface:#0b0c0f;--surface-2:#111419;
+  --border:#262b33;--border-strong:#353b46;
+  --text:#f2f1ed;--muted:#989ea8;--link:#b7a9ff;
 }
 :root[data-theme="paper"]{
-  --bg:#f3ecdc;--surface:#fbf7ee;--surface-2:#ece3cf;
-  --border:#d9ceb4;--border-strong:#c4b696;
-  --text:#2a2118;--muted:#6e604c;--link:#2f6b5e;
+  --bg:#f5f6f8;--surface:#ffffff;--surface-2:#f7f8fa;
+  --border:#d9dde4;--border-strong:#c4cbd5;
+  --text:#171a1f;--muted:#66707d;--link:#5b44d6;
   --shadow-lg:0 18px 40px rgba(42,33,24,.14);
   color-scheme:light;
 }
-:root[data-font="plex"]{--font:"IBM Plex Sans",system-ui,sans-serif;--mono:"IBM Plex Mono",ui-monospace,monospace}
-:root[data-font="serif"]{--body-font:"Source Serif 4",Georgia,serif}
+:root[data-font="atkinson"]{--font:"Atkinson Hyperlegible",system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,monospace}
+:root[data-font="jetbrains"]{--font:"JetBrains Mono",ui-monospace,monospace;--mono:"JetBrains Mono",ui-monospace,monospace}
+:root[data-font="nunito"]{--font:"Nunito",system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,monospace}
+:root[data-font="lora"]{--body-font:"Lora",Georgia,serif}
+:root[data-font="serif"]{--body-font:"Lora",Georgia,serif}
+/* Aether OS look: gradient headings and a purple focus ring. */
+.hero h1,.article h1,#agx h1,.agx-title{background:linear-gradient(90deg,var(--text) 20%,color-mix(in srgb,var(--accent) 45%,var(--text)) 60%,var(--accent2,var(--accent)));-webkit-background-clip:text;background-clip:text;color:transparent}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
 :root[data-font="system"]{--font:system-ui,-apple-system,"Segoe UI",sans-serif;--mono:ui-monospace,SFMono-Regular,Menlo,monospace}
 :root[data-measure="narrow"]{--reading:640px;--post-lh:1.8}
 :root[data-measure="standard"]{--reading:740px;--post-lh:1.9}
@@ -1387,41 +1395,41 @@ body.static_page .article .post-body:empty {
 :root {
   --max: 1320px;
   --reading: 760px;
-  --radius: 20px;
+  --radius: 18px;
   --post-lh: 1.82;
-  --bg: #08110f;
-  --surface: #0e1915;
-  --surface-2: #14231c;
-  --border: #22372d;
-  --border-strong: #355142;
-  --text: #edf5ee;
-  --muted: #a0b2a5;
-  --link: #a7e8bd;
+  --bg: #0c0e11;
+  --surface: #15181d;
+  --surface-2: #191d23;
+  --border: #262b33;
+  --border-strong: #353b46;
+  --text: #f2f1ed;
+  --muted: #989ea8;
+  --link: #b7a9ff;
   --grid: color-mix(in srgb, var(--accent) 4%, transparent);
   --grid-strong: color-mix(in srgb, var(--accent) 11%, transparent);
   --shadow-sm: 0 3px 12px rgba(0,0,0,.14);
   --shadow-lg: 0 22px 58px rgba(0,0,0,.28);
 }
 :root[data-theme="dark"] {
-  --bg: #08110f;
-  --surface: #0e1915;
-  --surface-2: #14231c;
-  --border: #22372d;
-  --border-strong: #355142;
-  --text: #edf5ee;
-  --muted: #a0b2a5;
-  --link: #a7e8bd;
+  --bg: #0c0e11;
+  --surface: #15181d;
+  --surface-2: #191d23;
+  --border: #262b33;
+  --border-strong: #353b46;
+  --text: #f2f1ed;
+  --muted: #989ea8;
+  --link: #b7a9ff;
   color-scheme: dark;
 }
 :root[data-theme="light"] {
-  --bg: #f4f7f1;
+  --bg: #f5f6f8;
   --surface: #ffffff;
-  --surface-2: #edf2e9;
-  --border: #dce5d9;
-  --border-strong: #bdcdbd;
-  --text: #17251c;
-  --muted: #596b5f;
-  --link: #17674e;
+  --surface-2: #f7f8fa;
+  --border: #d9dde4;
+  --border-strong: #c4cbd5;
+  --text: #171a1f;
+  --muted: #66707d;
+  --link: #5b44d6;
   --grid: color-mix(in srgb, var(--accent) 5%, transparent);
   --grid-strong: color-mix(in srgb, var(--accent) 13%, transparent);
   --shadow-sm: 0 3px 12px rgba(25,44,31,.06);
@@ -1430,24 +1438,24 @@ body.static_page .article .post-body:empty {
 }
 :root[data-theme="oled"] {
   --bg: #000;
-  --surface: #080b09;
-  --surface-2: #101512;
-  --border: #202923;
-  --border-strong: #35443a;
-  --text: #f4f7f4;
-  --muted: #a4aea7;
-  --link: #b0edc4;
+  --surface: #0b0c0f;
+  --surface-2: #111419;
+  --border: #262b33;
+  --border-strong: #353b46;
+  --text: #f2f1ed;
+  --muted: #989ea8;
+  --link: #b7a9ff;
   color-scheme: dark;
 }
 :root[data-theme="paper"] {
-  --bg: #f1eadb;
-  --surface: #fbf7ee;
-  --surface-2: #eee5d2;
-  --border: #ded1b6;
-  --border-strong: #c3b18f;
-  --text: #2b251b;
-  --muted: #6a604f;
-  --link: #2d6c58;
+  --bg: #f5f6f8;
+  --surface: #ffffff;
+  --surface-2: #f7f8fa;
+  --border: #d9dde4;
+  --border-strong: #c4cbd5;
+  --text: #171a1f;
+  --muted: #66707d;
+  --link: #5b44d6;
   --shadow-sm: 0 3px 12px rgba(57,43,21,.06);
   --shadow-lg: 0 22px 52px rgba(57,43,21,.13);
   color-scheme: light;
@@ -2391,12 +2399,13 @@ Streak <b id='xp-pill-streak'>0</b></span>
   <fieldset class='opt'>
     <legend>Accent</legend>
     <div class='chips'>
-      <button class='chip' data-set='accent' data-value='lime' style='--sw:#b6f06a' type='button'><span class='swatch'/>Lime</button>
-      <button class='chip' data-set='accent' data-value='teal' style='--sw:#5eecd0' type='button'><span class='swatch'/>Teal</button>
-      <button class='chip' data-set='accent' data-value='amber' style='--sw:#f7c75a' type='button'><span class='swatch'/>Amber</button>
-      <button class='chip' data-set='accent' data-value='violet' style='--sw:#b9a2ff' type='button'><span class='swatch'/>Violet</button>
-      <button class='chip' data-set='accent' data-value='coral' style='--sw:#ff9a80' type='button'><span class='swatch'/>Coral</button>
-      <label class='chip chip-color'>Custom <input aria-label='Custom accent color' id='custom-accent' type='color' value='#b6f06a'/></label>
+      <button class='chip' data-set='accent' data-value='purple' style='--sw:#9d88ff' type='button'><span class='swatch'/>Purple</button>
+      <button class='chip' data-set='accent' data-value='pink' style='--sw:#ff7eb6' type='button'><span class='swatch'/>Pink</button>
+      <button class='chip' data-set='accent' data-value='teal' style='--sw:#5eead4' type='button'><span class='swatch'/>Teal</button>
+      <button class='chip' data-set='accent' data-value='amber' style='--sw:#f5c26b' type='button'><span class='swatch'/>Amber</button>
+      <button class='chip' data-set='accent' data-value='green' style='--sw:#7ee787' type='button'><span class='swatch'/>Green</button>
+      <button class='chip' data-set='accent' data-value='coral' style='--sw:#ff6b6b' type='button'><span class='swatch'/>Coral</button>
+      <label class='chip chip-color'>Custom <input aria-label='Custom accent color' id='custom-accent' type='color' value='#9d88ff'/></label>
     </div>
   </fieldset>
 
@@ -2426,8 +2435,10 @@ Streak <b id='xp-pill-streak'>0</b></span>
     <legend>Typeface</legend>
     <div class='chips'>
       <button class='chip' data-set='font' data-value='inter' type='button'>Inter</button>
-      <button class='chip' data-set='font' data-value='plex' type='button'>IBM Plex</button>
-      <button class='chip' data-set='font' data-value='serif' type='button'>Serif reading</button>
+      <button class='chip' data-set='font' data-value='atkinson' type='button'>Atkinson Hyperlegible</button>
+      <button class='chip' data-set='font' data-value='jetbrains' type='button'>JetBrains Mono</button>
+      <button class='chip' data-set='font' data-value='lora' type='button'>Lora serif</button>
+      <button class='chip' data-set='font' data-value='nunito' type='button'>Nunito rounded</button>
       <button class='chip' data-set='font' data-value='system' type='button'>System</button>
     </div>
   </fieldset>
@@ -3147,7 +3158,7 @@ Streak <b id='xp-pill-streak'>0</b></span>
         <b:widget id='HTML6' locked='false' title='' type='HTML' version='2' visible='true'>
           <b:widget-settings>
             <b:widget-setting name='content'><![CDATA[<style>
-#sdq{--q-bg:var(--bg,#0a0f0e);--q-surface:var(--surface,#111a18);--q-surface2:var(--surface-2,#162220);--q-ink:var(--text,#e9efe9);--q-muted:var(--muted,#8c9d96);--q-line:var(--border,#22302c);--q-line2:var(--border-strong,#2f4541);--q-accent:var(--accent,#b6f06a);--q-accent-ink:var(--accent-ink,#0a1409);--q-bad:#ff8a7a;--q-radius:var(--radius,16px);--q-font:var(--font,Inter,system-ui,sans-serif);--q-mono:var(--mono,"JetBrains Mono",ui-monospace,monospace);font-family:var(--q-font);color:var(--q-ink);font-size:15px;line-height:1.6;margin:24px 0}
+#sdq{--q-bg:var(--bg,#0c0e11);--q-surface:var(--surface,#15181d);--q-surface2:var(--surface-2,#191d23);--q-ink:var(--text,#f2f1ed);--q-muted:var(--muted,#989ea8);--q-line:var(--border,#22302c);--q-line2:var(--border-strong,#2f4541);--q-accent:var(--accent,#9d88ff);--q-accent-ink:var(--accent-ink,#0a1409);--q-bad:#ff8a7a;--q-radius:var(--radius,16px);--q-font:var(--font,Inter,system-ui,sans-serif);--q-mono:var(--mono,"JetBrains Mono",ui-monospace,monospace);font-family:var(--q-font);color:var(--q-ink);font-size:15px;line-height:1.6;margin:24px 0}
 #sdq *{box-sizing:border-box}
 #sdq .wrap{max-width:none;margin:0;padding:0 0 32px}
 #sdq h1,#sdq h2,#sdq h3{font-family:var(--q-font);font-weight:800;letter-spacing:-.02em;line-height:1.15;margin:0;text-wrap:balance;color:var(--q-ink)}
@@ -4543,7 +4554,7 @@ setupReset($("#reset-top"));
 #agx .sv-s{fill:var(--muted);font-family:var(--font);font-size:11.5px}
 #agx .sv-tc{text-anchor:middle}
 #agx .agx-readbox{margin:22px 0 4px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-#agx .agx-btn{font:inherit;font-size:.9rem;font-weight:600;padding:8px 14px;border-radius:10px;border:1px solid var(--border-strong);background:var(--surface);color:var(--text);cursor:pointer}
+#agx .agx-btn{font:inherit;font-size:.9rem;font-weight:600;padding:8px 14px;border-radius:11px;border:1px solid var(--border-strong);background:var(--surface);color:var(--text);cursor:pointer}
 #agx .agx-btn:hover:not(:disabled){border-color:var(--accent)}
 #agx .agx-btn:disabled{opacity:.65;cursor:default}
 #agx .agx-opt{display:block;width:100%;text-align:left;font:inherit;font-size:.95rem;margin:6px 0;padding:10px 12px;border-radius:10px;border:1px solid var(--border);background:var(--surface-2);color:var(--text);cursor:pointer}
@@ -5789,7 +5800,7 @@ result = app.invoke({"messages": [("user", "Where is order 4411?")]}, config)</c
 #agx .sv-s{fill:var(--muted);font-family:var(--font);font-size:11.5px}
 #agx .sv-tc{text-anchor:middle}
 #agx .agx-readbox{margin:22px 0 4px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-#agx .agx-btn{font:inherit;font-size:.9rem;font-weight:600;padding:8px 14px;border-radius:10px;border:1px solid var(--border-strong);background:var(--surface);color:var(--text);cursor:pointer}
+#agx .agx-btn{font:inherit;font-size:.9rem;font-weight:600;padding:8px 14px;border-radius:11px;border:1px solid var(--border-strong);background:var(--surface);color:var(--text);cursor:pointer}
 #agx .agx-btn:hover:not(:disabled){border-color:var(--accent)}
 #agx .agx-btn:disabled{opacity:.65;cursor:default}
 #agx .agx-opt{display:block;width:100%;text-align:left;font:inherit;font-size:.95rem;margin:6px 0;padding:10px 12px;border-radius:10px;border:1px solid var(--border);background:var(--surface-2);color:var(--text);cursor:pointer}
