@@ -43,7 +43,7 @@
 #agx .agx-opt:hover:not(:disabled){border-color:var(--accent)}
 #agx .agx-opt:disabled{cursor:default}
 #agx .agx-opt.right{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 14%,var(--surface-2))}
-#agx .agx-opt.wrong{border-color:#ff8a7a}
+#agx .agx-opt.wrong{border-color:#e07d7d}
 #agx .agx-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px}
 #agx .agx-stat{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:12px 14px}
 #agx .agx-stat b{display:block;font-family:var(--mono);font-size:1.3rem;margin-top:4px}

@@ -1249,8 +1249,8 @@ body.static_page .article .post-body:empty {
 #agx .agx-opt.wrong,
 #dbml .agx-opt.wrong,
 #sdq .opt.wrong {
-  border-color: #ff8a7a;
-  background: color-mix(in srgb, #ff8a7a 14%, var(--bg));
+  border-color: #e07d7d;
+  background: color-mix(in srgb, #e07d7d 14%, var(--bg));
 }
 
 #agx .quest-toast,
@@ -3158,7 +3158,7 @@ Streak <b id='xp-pill-streak'>0</b></span>
         <b:widget id='HTML6' locked='false' title='' type='HTML' version='2' visible='true'>
           <b:widget-settings>
             <b:widget-setting name='content'><![CDATA[<style>
-#sdq{--q-bg:var(--bg,#0c0e11);--q-surface:var(--surface,#15181d);--q-surface2:var(--surface-2,#191d23);--q-ink:var(--text,#f2f1ed);--q-muted:var(--muted,#989ea8);--q-line:var(--border,#22302c);--q-line2:var(--border-strong,#2f4541);--q-accent:var(--accent,#9d88ff);--q-accent-ink:var(--accent-ink,#0a1409);--q-bad:#ff8a7a;--q-radius:var(--radius,16px);--q-font:var(--font,Inter,system-ui,sans-serif);--q-mono:var(--mono,"JetBrains Mono",ui-monospace,monospace);font-family:var(--q-font);color:var(--q-ink);font-size:15px;line-height:1.6;margin:24px 0}
+#sdq{--q-bg:var(--bg,#0c0e11);--q-surface:var(--surface,#15181d);--q-surface2:var(--surface-2,#191d23);--q-ink:var(--text,#f2f1ed);--q-muted:var(--muted,#989ea8);--q-line:var(--border,#22302c);--q-line2:var(--border-strong,#2f4541);--q-accent:var(--accent,#9d88ff);--q-accent-ink:var(--accent-ink,#0a1409);--q-bad:#e07d7d;--q-radius:var(--radius,16px);--q-font:var(--font,Inter,system-ui,sans-serif);--q-mono:var(--mono,"JetBrains Mono",ui-monospace,monospace);font-family:var(--q-font);color:var(--q-ink);font-size:15px;line-height:1.6;margin:24px 0}
 #sdq *{box-sizing:border-box}
 #sdq .wrap{max-width:none;margin:0;padding:0 0 32px}
 #sdq h1,#sdq h2,#sdq h3{font-family:var(--q-font);font-weight:800;letter-spacing:-.02em;line-height:1.15;margin:0;text-wrap:balance;color:var(--q-ink)}
@@ -4561,7 +4561,7 @@ setupReset($("#reset-top"));
 #agx .agx-opt:hover:not(:disabled){border-color:var(--accent)}
 #agx .agx-opt:disabled{cursor:default}
 #agx .agx-opt.right{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 14%,var(--surface-2))}
-#agx .agx-opt.wrong{border-color:#ff8a7a}
+#agx .agx-opt.wrong{border-color:#e07d7d}
 #agx .agx-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px}
 #agx .agx-stat{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:12px 14px}
 #agx .agx-stat b{display:block;font-family:var(--mono);font-size:1.3rem;margin-top:4px}
@@ -5807,7 +5807,7 @@ result = app.invoke({"messages": [("user", "Where is order 4411?")]}, config)</c
 #agx .agx-opt:hover:not(:disabled){border-color:var(--accent)}
 #agx .agx-opt:disabled{cursor:default}
 #agx .agx-opt.right{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 14%,var(--surface-2))}
-#agx .agx-opt.wrong{border-color:#ff8a7a}
+#agx .agx-opt.wrong{border-color:#e07d7d}
 #agx .agx-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px}
 #agx .agx-stat{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:12px 14px}
 #agx .agx-stat b{display:block;font-family:var(--mono);font-size:1.3rem;margin-top:4px}
