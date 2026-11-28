@@ -34,7 +34,6 @@
   <script>//<![CDATA[
   (function(){
     var DEFAULTS={theme:'dark',accent:'purple',custom:'#9d88ff',bg:'solid',motion:'off',font:'inter',measure:'standard',size:100,focus:false};
-    var DEFAULTS={theme:'dark',accent:'purple',custom:'#9d88ff',bg:'solid',motion:'off',font:'inter',measure:'standard',size:100,focus:false};
     var PRESETS={
       purple:{dark:'#9d88ff',light:'#5b3fc4'},
       pink:{dark:'#ff7eb6',light:'#b8336a'},
@@ -114,7 +113,6 @@
   --body-font:var(--font);
   --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
   --radius:18px;--max:1280px;--reading:740px;--post-lh:1.9;
-  --radius:18px;--max:1280px;--reading:740px;--post-lh:1.9;
   --accent:#9d88ff;--accent-ink:#0b0d10;
   --grid:color-mix(in srgb,var(--accent) 5%,transparent);
   --grid-strong:color-mix(in srgb,var(--accent) 16%,transparent);
@@ -170,7 +168,6 @@ a:hover{color:var(--accent)}
 img{max-width:100%;height:auto;display:block}
 button{font:inherit}
 :focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
-.wrap{max-width:var(--max);margin:0 auto;padding:0 32px}
 .wrap{max-width:var(--max);margin:0 auto;padding:0 32px}
 .visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 h1,h2,h3{text-wrap:balance}
@@ -319,9 +316,8 @@ html.is-hidden body::before,html.is-hidden body::after,html.is-hidden .hero::bef
 .meta-note{font-size:.9rem;color:var(--muted);margin:0 0 16px}
 
 /* ---------- 9. Story lists (homepage grid, archive rows) ---------- */
-.grid{display:flex;flex-direction:column;gap:12px;margin:0;padding:0;list-style:none}
-.card{display:grid;grid-template-columns:minmax(180px,34%) minmax(0,1fr);min-height:164px;border:1px solid color-mix(in srgb,var(--border) 70%,transparent);border-radius:12px;background:var(--surface);box-shadow:var(--shadow-sm);overflow:hidden;transition:transform .22s,border-color .22s,box-shadow .22s;min-width:0}
-.card{display:grid;grid-template-columns:minmax(180px,34%) minmax(0,1fr);min-height:164px;border:1px solid color-mix(in srgb,var(--border) 70%,transparent);border-radius:12px;background:var(--surface);box-shadow:var(--shadow-sm);overflow:hidden;transition:transform .22s,border-color .22s,box-shadow .22s;min-width:0}
+.grid{display:flex;flex-direction:column;gap:14px;margin:0;padding:0;list-style:none}
+.card{display:grid;grid-template-columns:minmax(180px,34%) minmax(0,1fr);min-height:164px;border:1px solid color-mix(in srgb,var(--border) 70%,transparent);border-radius:14px;background:var(--surface);box-shadow:var(--shadow-sm);overflow:hidden;transition:transform .22s,border-color .22s,box-shadow .22s;min-width:0}
 .card-img{display:block;position:relative;min-height:150px;height:100%;overflow:hidden;background:radial-gradient(circle at 80% 15%,color-mix(in srgb,var(--accent) 18%,transparent),transparent 40%),linear-gradient(135deg,var(--surface-2),var(--bg))}
 .card-img img{width:100%;height:100%;object-fit:cover;transition:transform .45s cubic-bezier(.2,.7,.2,1)}
 .card-body{padding:17px 20px;display:flex;flex-direction:column;gap:8px;flex:1;min-width:0}
@@ -338,8 +334,8 @@ html.is-hidden body::before,html.is-hidden body::after,html.is-hidden .hero::bef
 .card.no-img .card-body{padding:20px 22px}
 .feature.no-img .feature-body{padding:clamp(22px,3vw,40px)}
 
+/* Homepage grid: featured hero card + 3-column grid of remaining posts */
 .home-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin:0;padding:0;list-style:none}
-.home-grid>.feature{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);align-items:stretch;min-width:0;border:1px solid color-mix(in srgb,var(--border) 70%,transparent);border-radius:18px;overflow:hidden;background:var(--surface);box-shadow:var(--shadow-sm);transition:transform .22s,border-color .22s,box-shadow .22s}
 .home-grid>.feature{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);align-items:stretch;min-width:0;border:1px solid color-mix(in srgb,var(--border) 70%,transparent);border-radius:18px;overflow:hidden;background:var(--surface);box-shadow:var(--shadow-sm);transition:transform .22s,border-color .22s,box-shadow .22s}
 .feature-img{display:block;position:relative;min-width:0;aspect-ratio:16/9;overflow:hidden;background:var(--surface-2)}
 .feature-img img{width:100%;height:100%;object-fit:cover;transition:transform .35s ease}
@@ -353,11 +349,17 @@ html.is-hidden body::before,html.is-hidden body::after,html.is-hidden .hero::bef
 .home-grid>.card .card-body{padding:20px;gap:12px}
 .home-grid>.card h2{font-size:1.06rem;line-height:1.4}
 .home-grid>.card p{font-size:.9rem;line-height:1.65}
+/* Read-time badge on grid cards */
+.card .read-time,.feature .read-time{font:500 .72rem var(--mono);color:var(--muted);background:var(--surface-2);padding:3px 8px;border-radius:999px;display:inline-flex;align-items:center;gap:4px}
 
-.blog-pager{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:40px 0 0}
-.blog-pager a{display:inline-flex;align-items:center;min-height:42px;padding:10px 17px;border:1px solid var(--border-strong);border-radius:999px;background:var(--surface);color:var(--text);font-size:.88rem;font-weight:600;transition:transform .18s,border-color .18s,color .18s}
+/* ---------- 9b. Pagination ---------- */
+.blog-pager{display:flex;justify-content:center;align-items:center;gap:8px;flex-wrap:wrap;margin:48px 0 0}
+.blog-pager a,.blog-pager span{display:inline-flex;align-items:center;justify-content:center;min-height:42px;min-width:42px;padding:8px 14px;border:1px solid var(--border-strong);border-radius:12px;background:var(--surface);color:var(--text);font-size:.88rem;font-weight:600;transition:transform .18s,border-color .18s,color .18s,background .18s}
 .blog-pager a:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-2px)}
+.blog-pager .pager-current{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);font-weight:700}
+.blog-pager .pager-dots{border:0;background:transparent;color:var(--muted);min-width:auto;padding:8px 4px}
 .blog-pager .blog-pager-older-link{margin-left:auto}
+.blog-pager .blog-pager-newer-link{margin-right:auto}
 
 /* ---------- 10. Article ---------- */
 .article{width:100%;max-width:var(--reading);margin:0 auto}
@@ -461,11 +463,6 @@ html.focus-mode .hero,html.focus-mode .sec-head,html.focus-mode .site-follow,htm
 /* Homepage: the sidebar moves to the footer, so the story grid takes the full width */
 body.homepage .sidebar{display:none!important}
 body.homepage .layout{grid-template-columns:minmax(0,1fr)!important}
-html.focus-mode .hero,html.focus-mode .sec-head,html.focus-mode .site-follow,html.focus-mode .quest-hub{display:none}
-
-/* Homepage: the sidebar moves to the footer, so the story grid takes the full width */
-body.homepage .sidebar{display:none!important}
-body.homepage .layout{grid-template-columns:minmax(0,1fr)!important}
 
 /* ---------- 13. Utilities ---------- */
 .reading-progress{position:fixed;top:0;left:0;right:0;height:2px;z-index:60;pointer-events:none}
@@ -514,37 +511,12 @@ footer .title{display:none}
 .quest-bar span{display:block;height:100%;width:0;background:var(--accent);transition:width .4s ease}
 .quest-go{align-self:flex-start;display:inline-flex;align-items:center;min-height:34px;padding:6px 14px;border-radius:999px;background:var(--accent);color:var(--accent-ink);font-weight:700;font-size:.84rem}
 .quest-go:hover{color:var(--accent-ink)}
-/* Footer: share and follow row, then a compact row with Categories and Archive */
-#footer{display:flex;flex-wrap:wrap;gap:20px 40px;width:100%;align-items:flex-start}
-#footer .widget{margin:0;min-width:0}
-#Label1,#BlogArchive1{flex:1 1 230px;max-width:360px}
-#Label1 h2.title,#BlogArchive1 h2.title{display:block;margin:0 0 10px;font:600 .68rem var(--mono);letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
-#Label1 .widget-content > ul{display:flex;flex-wrap:wrap;gap:6px 14px}
-#Label1 li{border:0;padding:0}
-#BlogArchive1 .widget-content{max-height:220px;overflow:auto}
-#BlogArchive1 ul ul{display:block}
-
-/* ---------- Quest hub (homepage, under the hero) ---------- */
-.quest-hub{margin:0 0 32px}
-.quest-hub-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 16px;margin:0 0 14px}
-.quest-hub-head h2{margin:0;font-size:1.25rem;letter-spacing:-.02em}
-.quest-hub-head p{margin:0;color:var(--muted);font-size:.9rem}
-.quest-hub-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:0;padding:0;list-style:none}
-.quest-card{display:flex;flex-direction:column;gap:12px;min-width:0;padding:20px;border:1px solid color-mix(in srgb,var(--border) 70%,transparent);border-radius:var(--radius);background:linear-gradient(145deg,var(--surface),color-mix(in srgb,var(--surface) 86%,var(--accent)));box-shadow:var(--shadow-sm);transition:transform .22s,border-color .22s,box-shadow .22s}
-.quest-card:hover{transform:translateY(-3px);border-color:var(--accent);box-shadow:var(--shadow-lg)}
-.quest-card .quest-kicker{font:600 .68rem var(--mono);letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
-.quest-card h3{margin:0;font-size:1.08rem;line-height:1.3;letter-spacing:-.02em;overflow-wrap:anywhere}
-.quest-card h3 a{color:var(--text)}
-.quest-card h3 a:hover{color:var(--accent)}
-.quest-card p{margin:0;color:var(--muted);font-size:.88rem;line-height:1.6}
-.quest-stats{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:auto;font-size:.8rem;color:var(--muted)}
-.quest-stats b{color:var(--text);font:600 .8rem var(--mono)}
-.quest-bar{height:6px;background:var(--surface-2);border-radius:999px;overflow:hidden}
-.quest-bar span{display:block;height:100%;width:0;background:var(--accent);transition:width .4s ease}
-.quest-go{align-self:flex-start;display:inline-flex;align-items:center;min-height:34px;padding:6px 14px;border-radius:999px;background:var(--accent);color:var(--accent-ink);font-weight:700;font-size:.84rem}
-.quest-go:hover{color:var(--accent-ink)}
 
 /* ---------- 14. Responsive ---------- */
+@media(max-width:1180px){
+  .main-nav a{padding:9px 9px;font-size:.86rem}
+  .top .wrap{gap:12px}
+}
 @media(max-width:1000px){
   .layout{grid-template-columns:minmax(0,1fr)}
   .sidebar{position:static;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
@@ -552,15 +524,12 @@ footer .title{display:none}
 }
 @media(max-width:960px){
   .home-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .home-grid>.card:nth-child(4){grid-column:1/-1}
   .home-grid>.feature{grid-template-columns:minmax(0,1fr)}
+  .quest-hub-grid{grid-template-columns:minmax(0,1fr)}
   .main-nav{display:none}
   .nav-toggle{display:grid;margin-left:auto}
   .top.nav-open .main-nav{display:block;position:absolute;left:0;right:0;top:66px;background:var(--bg);border-bottom:1px solid var(--border);padding:12px 24px}
   .top.nav-open .main-nav ul{flex-direction:column;align-items:stretch}
-}
-@media(min-width:761px) and (max-width:1179px){
-  .home-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media(max-width:760px){
   .hero{grid-template-columns:1fr;padding:22px 20px;gap:4px;margin:16px 0;min-height:0}
@@ -568,7 +537,6 @@ footer .title{display:none}
   .hero h1{font-size:clamp(2rem,8vw,2.6rem)}
   .home-grid{grid-template-columns:minmax(0,1fr);gap:16px}
   .home-grid>.feature{grid-column:1}
-  .home-grid>.card:nth-child(4){grid-column:auto}
   .card,.feature{grid-template-columns:1fr}
   .card-img{min-height:0;aspect-ratio:16/9}
   .feature-body,.card-body{padding:20px}
@@ -576,64 +544,34 @@ footer .title{display:none}
   .post-nav-next{text-align:left}
   .site-share{min-width:0;flex-basis:100%}
   .site-follow{margin-left:auto;border-left:0;padding-left:0}
-  .settings{right:16px;top:118px}
+  .settings{right:16px;top:74px}
+  #focus-toggle{display:none}
+  .quest-card{padding:16px}
+  .blog-pager{gap:6px}
+  .blog-pager a,.blog-pager span{min-height:38px;min-width:38px;padding:6px 10px;font-size:.82rem;border-radius:10px}
 }
 @media(max-width:620px){
-  .wrap{padding-left:18px;padding-right:18px}
-  .top .wrap{height:62px}
-  .top.nav-open .main-nav{top:62px}
-  .toolbar{top:62px;gap:6px}
+  .wrap{padding-left:14px;padding-right:14px}
+  .top .wrap{height:58px}
+  .top.nav-open .main-nav{top:58px;padding:8px 14px}
+  .toolbar{top:58px;gap:6px}
   .tool-btn{min-height:34px;padding:4px 9px;font-size:.76rem}
   .post-body{font-size:1rem}
   .post-body pre{padding:38px 13px 16px;font-size:.78rem}
   .copy-code{top:7px;right:7px}
   .article-toc{padding:15px}
   .share a,.share button{padding:6px 10px}
-  .to-top{right:14px;bottom:14px}
+  .to-top{right:12px;bottom:12px;width:40px;height:40px}
   .sidebar{grid-template-columns:minmax(0,1fr)}
+  .xp-pill{display:none}
+  .settings{top:68px}
+  .hero{padding:16px 14px}
+  .hero-art{height:86px}
+  .blog-pager a,.blog-pager span{min-height:36px;min-width:36px;padding:5px 8px;font-size:.78rem}
 }
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{transition-duration:.01ms!important;scroll-behavior:auto!important}
-  .card:hover,.feature:hover{transform:none},.quest-card:hover{transform:none}
-}
-
-
-/* ---------- Header tools, XP pill and quest hub: responsive ---------- */
-@media (max-width:1180px){
-  .main-nav a{padding:9px 9px;font-size:.86rem}
-  .top .wrap{gap:12px}
-}
-@media (max-width:960px){
-  .quest-hub-grid{grid-template-columns:minmax(0,1fr)}
-}
-@media (max-width:760px){
-  /* The Display panel also carries Focus mode under Extras, so the header button can go */
-  #focus-toggle{display:none}
-  .settings{top:74px}
-  .quest-card{padding:16px}
-}
-@media (max-width:620px){
-  .xp-pill{display:none}
-  .settings{top:68px}
-}
-
-/* ---------- Header tools, XP pill and quest hub: responsive ---------- */
-@media (max-width:1180px){
-  .main-nav a{padding:9px 9px;font-size:.86rem}
-  .top .wrap{gap:12px}
-}
-@media (max-width:960px){
-  .quest-hub-grid{grid-template-columns:minmax(0,1fr)}
-}
-@media (max-width:760px){
-  /* The Display panel also carries Focus mode under Extras, so the header button can go */
-  #focus-toggle{display:none}
-  .settings{top:74px}
-  .quest-card{padding:16px}
-}
-@media (max-width:620px){
-  .xp-pill{display:none}
-  .settings{top:68px}
+  .card:hover,.feature:hover,.quest-card:hover{transform:none}
 }
 
 /* ---------- AstralSurge responsive enhancement patch (review build) ---------- */
@@ -1300,6 +1238,9 @@ body.static_page .article .post-body:empty {
 #dbml .sv-s { fill: var(--muted); font-family: var(--font); font-size: 11.5px; }
 #dbml .sv-tc { text-anchor: middle; }
 #dbml .agx-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 10px; }
+#dbml .agx-realm-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; align-items: start; }
+#dbml .agx-realm-card { min-width: 0; margin: 0; }
+#dbml .agx-realm-category { display: inline-flex; align-self: flex-start; padding: 5px 9px; border: 1px solid color-mix(in srgb, var(--accent) 38%, var(--border)); border-radius: 999px; color: var(--accent); font: 600 .7rem/1.2 var(--mono); letter-spacing: .08em; text-transform: uppercase; }
 #dbml .agx-stat { background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px; }
 #dbml .agx-stat b { display: block; font-family: var(--mono); font-size: 1.3rem; margin-top: 4px; }
 #dbml .agx-bar { height: 8px; background: var(--surface-2); border-radius: 999px; overflow: hidden; margin-top: 10px; }
@@ -1312,6 +1253,7 @@ body.static_page .article .post-body:empty {
 
 /* 7. Responsive Breakpoints */
 @media (max-width: 760px) {
+  #dbml .agx-realm-grid { grid-template-columns: minmax(0, 1fr); }
   #agx .agx-tabs,
   #dbml .agx-tabs,
   #sdq nav.tabs {
@@ -2319,6 +2261,128 @@ body.static_page .article-brand { margin-top: 26px; margin-bottom: 22px; }
 /* The article's own brand block duplicates the sticky navbar */
 .article-brand { display: none; }
 
+/* ---------- Post browsing: full-width home grid and readable archive rows ---------- */
+.homepage #content.wrap {
+  width: 100%;
+  max-width: 1320px;
+  padding-inline: clamp(18px, 4vw, 48px);
+}
+.homepage .layout {
+  display: block;
+  padding-top: 18px;
+}
+.homepage #main-col,
+.homepage #main {
+  width: 100%;
+  max-width: none;
+}
+.home-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+}
+.home-grid > .feature {
+  grid-column: 1 / -1;
+}
+.home-grid > .card {
+  min-width: 0;
+  border-color: var(--border);
+  box-shadow: var(--shadow-sm);
+}
+.home-grid > .card .card-body {
+  flex: 1 1 auto;
+  padding: 21px;
+}
+.home-grid > .card p,
+.home-grid > .feature p {
+  -webkit-line-clamp: 3;
+}
+.grid > .card {
+  grid-template-columns: minmax(220px, 32%) minmax(0, 1fr);
+  min-height: 190px;
+  border-color: var(--border);
+}
+.grid > .card .card-body {
+  padding: 22px 26px;
+}
+.grid > .card p {
+  -webkit-line-clamp: 3;
+}
+.blog-pager {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 12px;
+  margin: 36px 0 0;
+}
+.blog-pager .blog-pager-newer-link {
+  justify-self: start;
+  margin: 0;
+}
+.blog-pager .blog-pager-older-link {
+  justify-self: end;
+  margin: 0;
+}
+.blog-pager .pager-status {
+  color: var(--muted);
+  font-size: .82rem;
+  font-weight: 600;
+}
+@media (max-width: 960px) {
+  .home-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+  }
+  .grid > .card {
+    grid-template-columns: minmax(190px, 34%) minmax(0, 1fr);
+  }
+}
+@media (max-width: 620px) {
+  .homepage #content.wrap {
+    padding-inline: 14px;
+  }
+  .homepage .layout {
+    padding-top: 12px;
+  }
+  .home-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+  .home-grid:has(> .card:nth-child(3):last-child) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .home-grid > .feature {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .grid > .card {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .grid > .card .card-img {
+    min-height: 0;
+    aspect-ratio: 16 / 9;
+  }
+  .grid > .card .card-body {
+    padding: 18px;
+  }
+  .blog-pager {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 10px;
+    margin-top: 28px;
+  }
+  .blog-pager .pager-status {
+    grid-column: 1 / -1;
+    grid-row: 1;
+    text-align: center;
+  }
+  .blog-pager .blog-pager-newer-link {
+    grid-column: 1;
+    grid-row: 2;
+  }
+  .blog-pager .blog-pager-older-link {
+    grid-column: 2;
+    grid-row: 2;
+  }
+}
+
 ]]></b:skin>
 </head>
 
@@ -2578,6 +2642,7 @@ Streak <b id='xp-pill-streak'>0</b></span>
       <b:section class='main' id='main' maxwidgets='1' name='Main Posts' showaddelement='no'>
         <b:widget id='Blog1' locked='true' title='Blog Posts' type='Blog' version='2' visible='true'>
           <b:widget-settings>
+            <b:widget-setting name='postsPerPage'>9</b:widget-setting>
             <b:widget-setting name='showDateHeader'>false</b:widget-setting>
             <b:widget-setting name='commentLabel'>Comments</b:widget-setting>
             <b:widget-setting name='showShareButtons'>false</b:widget-setting>
@@ -2911,8 +2976,9 @@ Streak <b id='xp-pill-streak'>0</b></span>
   <!-- G+ comments, no longer available. The includable is retained for backwards-compatibility. -->
 </b:includable>
           <b:includable id='indexBlogPager'>
-            <nav aria-label='Pagination' class='blog-pager'>
-              <b:if cond='data:newerPageUrl'><a expr:href='data:newerPageUrl' rel='next'>&#8592; Newer posts</a></b:if>
+            <nav aria-label='Pagination' class='blog-pager' id='blog-pager'>
+              <b:if cond='data:newerPageUrl'><a class='blog-pager-newer-link' expr:href='data:newerPageUrl' rel='next'>&#8592; Newer posts</a></b:if>
+              <span class='pager-status'>Browse posts</span>
               <b:if cond='data:olderPageUrl'><a class='blog-pager-older-link' expr:href='data:olderPageUrl' rel='prev'>Older posts &#8594;</a></b:if>
             </nav>
           </b:includable>
@@ -8914,7 +8980,7 @@ Use after a training run has logged its metrics.
       var rs = r.sections.filter(function(id){ return !!S.read[id]; }).length;
       var qs = realmQs(r);
       var okQ = qs.filter(function(q){ return S.answered[q.id] && S.answered[q.id].ok; }).length;
-      var head = '<div class="agx-q"><span class="agx-note" style="font-family:var(--mono);text-transform:uppercase;font-size:.78rem;letter-spacing:.08em">Realm</span>' +
+      var head = '<article class="agx-q agx-realm-card"><span class="agx-realm-category">Category</span>' +
         '<h3 style="margin:.2em 0 0;color:var(--text)">' + esc(r.name) + '</h3>' +
         '<p class="agx-note" style="margin:6px 0 0">' + rs + ' of ' + r.sections.length + ' sections read · ' + okQ + ' of ' + qs.length + ' questions correct · ' + (S.realms[r.id] ? 'cleared' : 'in progress') + '</p>';
       head += qs.map(function(q){
@@ -8941,7 +9007,7 @@ Use after a training run has logged its metrics.
       } else {
         head += '<p class="agx-note" style="margin-top:14px">Boss locked. Read every section and answer every question to face ' + esc(r.boss.name) + '.</p>';
       }
-      return head + '</div>';
+      return head + '</article>';
     }).join('');
   }
 
@@ -9124,7 +9190,7 @@ Use after a training run has logged its metrics.
     practiceEl.innerHTML = msgHtml() +
       '<h3 style="margin:22px 0 10px;color:var(--text)">Daily question</h3>' + renderDaily() +
       '<h3 style="margin:26px 0 10px;color:var(--text)">Realms and bosses</h3>' +
-      '<div class="agx-cols">' + renderRealms() + '</div>';
+      '<div class="agx-cols agx-realm-grid" aria-label="Databricks learning categories">' + renderRealms() + '</div>';
   }
 
   function renderProgress(){
